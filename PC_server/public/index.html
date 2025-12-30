@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Group Share</title>
+</head>
+<body>
+
+<h2>Group Code Share</h2>
+<input id="room" placeholder="Group Code">
+<button onclick="join()">Join</button>
+
+<div id="chat" style="display:none">
+  <input id="msg" placeholder="Message">
+  <button onclick="send()">Send</button>
+
+  <input type="file" id="file">
+  <button onclick="sendFile()">Send File</button>
+
+  <ul id="list"></ul>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
