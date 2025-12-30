@@ -1,40 +1,87 @@
 const socket = io();
-let room = "";
+let roomCode = "";
+let selectedFile = null;
 
-function join() {
-    room = roomInput.value;
-    socket.emit("join", room);
-    chat.style.display = "block";
+/* GROUP CODE LOGIC */
+function createGroup() {
+  socket.emit("create-room");
 }
 
-function send() {
-    socket.emit("message", { room, msg: msg.value });
-}
-
-socket.on("message", m => {
-    const li = document.createElement("li");
-    li.textContent = m;
-    list.appendChild(li);
+socket.on("room-created", room => {
+  roomCode = room;
+  alert("Your Group Code: " + room);
+  startChat();
 });
 
-function sendFile() {
-    const file = document.getElementById("file").files[0];
-    const reader = new FileReader();
-
-    reader.onload = () => {
-        socket.emit("file", {
-            room,
-            name: file.name,
-            data: reader.result
-        });
-    };
-    reader.readAsDataURL(file);
+function joinGroup() {
+  roomCode = roomInput.value;
+  if (!roomCode) return alert("Enter group code");
+  socket.emit("join-room", roomCode);
+  startChat();
 }
 
-socket.on("file", f => {
-    const a = document.createElement("a");
-    a.href = f.data;
-    a.download = f.name;
-    a.textContent = "Download " + f.name;
-    list.appendChild(a);
+function startChat() {
+  joinBox.style.display = "none";
+  chatBox.style.display = "block";
+  roomTitle.innerText = "Group Code: " + roomCode;
+}
+
+/* CHAT */
+function sendMessage() {
+  socket.emit("message", { room: roomCode, msg: msg.value });
+  msg.value = "";
+}
+
+socket.on("message", data => {
+  const li = document.createElement("li");
+  li.textContent = data.msg;
+  messages.appendChild(li);
+});
+
+/* UPLOAD MODAL */
+function openUpload() {
+  uploadModal.style.display = "block";
+}
+
+function closeUpload() {
+  uploadModal.style.display = "none";
+}
+
+function browseFile() {
+  fileInput.click();
+}
+
+fileInput.onchange = () => {
+  selectedFile = fileInput.files[0];
+  fileName.value = selectedFile.name;
+};
+
+function clearUpload() {
+  selectedFile = null;
+  fileInput.value = "";
+  fileName.value = "";
+}
+
+function startUpload() {
+  if (!selectedFile) return alert("Select a file");
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    socket.emit("file", {
+      room: roomCode,
+      name: selectedFile.name,
+      data: reader.result
+    });
+    closeUpload();
+  };
+  reader.readAsDataURL(selectedFile);
+}
+
+/* RECEIVE FILE */
+socket.on("file", file => {
+  const a = document.createElement("a");
+  a.href = file.data;
+  a.download = file.name;
+  a.textContent = "📁 Download " + file.name;
+  messages.appendChild(a);
 });

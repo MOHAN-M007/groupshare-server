@@ -1,0 +1,74 @@
+body {
+  font-family: Arial;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+input, button {
+  padding: 8px;
+  margin: 5px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Upload box */
+.upload-box {
+  display: flex;
+}
+
+.upload-box input {
+  flex: 1;
+}
+
+.upload-box button {
+  background: #3399ff;
+  color: white;
+  border: none;
+}
+
+.upload-actions {
+  margin-top: 15px;
+}
+
+.btn {
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.success { background: #28a745; }
+.warning { background: #ffc107; color: black; }
+.danger  { background: #dc3545; }

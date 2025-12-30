@@ -2,21 +2,48 @@
 <html>
 <head>
   <title>Group Share</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Group Code Share</h2>
-<input id="room" placeholder="Group Code">
-<button onclick="join()">Join</button>
+<h2>🔐 Group Share App</h2>
 
-<div id="chat" style="display:none">
-  <input id="msg" placeholder="Message">
-  <button onclick="send()">Send</button>
+<div id="joinBox">
+  <button onclick="createGroup()">Create Group</button><br><br>
+  <input id="roomInput" placeholder="Enter Group Code">
+  <button onclick="joinGroup()">Join Group</button>
+</div>
 
-  <input type="file" id="file">
-  <button onclick="sendFile()">Send File</button>
+<div id="chatBox" style="display:none;">
+  <h3 id="roomTitle"></h3>
 
-  <ul id="list"></ul>
+  <input id="msg" placeholder="Type message">
+  <button onclick="sendMessage()">Send</button>
+
+  <br><br>
+  <button onclick="openUpload()">📤 Upload File</button>
+
+  <ul id="messages"></ul>
+</div>
+
+<!-- Upload Modal -->
+<div id="uploadModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeUpload()">&times;</span>
+    <h4>Add New File</h4>
+
+    <div class="upload-box">
+      <input type="text" id="fileName" placeholder="Upload File" disabled>
+      <button onclick="browseFile()">Browse</button>
+      <input type="file" id="fileInput" hidden>
+    </div>
+
+    <div class="upload-actions">
+      <button class="btn success" onclick="startUpload()">Start upload</button>
+      <button class="btn warning" onclick="clearUpload()">Clear upload</button>
+      <button class="btn danger" onclick="closeUpload()">Cancel</button>
+    </div>
+  </div>
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
